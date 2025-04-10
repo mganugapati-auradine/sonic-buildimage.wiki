@@ -46,7 +46,9 @@ Enable Telemetry in SONiC Build
 
 3. Build:
    make clean
+
    make configure PLATFORM=virtual
+
    make target/sonic-vs.img.gz
 
 4. After boot:
