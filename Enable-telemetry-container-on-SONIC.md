@@ -1,41 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Enable Telemetry in SONiC</title>
-  <style>
-    .copy-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      padding: 4px 10px;
-      font-size: 14px;
-      background: #007acc;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .code-container {
-      position: relative;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      padding: 16px;
-      background: #f8f8f8;
-      font-family: monospace;
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
-  </style>
-</head>
-<body>
-
-<h2>Enable Telemetry in SONiC</h2>
-
-<div class="code-container" id="telemetry-config">
-  <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
-
 Enable Telemetry on Running SONiC (Test)
 
 1. Edit the config:
@@ -90,16 +52,3 @@ Enable Telemetry in SONiC Build
 4. After boot:
    docker ps | grep telemetry
    sudo netstat -tulnp | grep 8080
-</div>
-
-<script>
-function copyToClipboard() {
-  const text = document.getElementById("telemetry-config").innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    alert("Copied to clipboard!");
-  });
-}
-</script>
-
-</body>
-</html>
