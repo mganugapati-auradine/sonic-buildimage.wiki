@@ -25,7 +25,7 @@ Enable Telemetry on Running SONiC (Test)
 
    docker ps | grep telemetry
 
-   sudo netstat -tulnp | grep 8080
+   sudo netstat -tulnp | grep 9339
 
 ---
 
@@ -57,7 +57,7 @@ Enable Telemetry in SONiC Build
 
    docker ps | grep telemetry
 
-   sudo netstat -tulnp | grep 8080
+   sudo netstat -tulnp | grep 9339
 
 
 Explanation of what telemetry container does:
