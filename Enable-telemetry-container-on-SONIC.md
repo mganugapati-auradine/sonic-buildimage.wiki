@@ -1,32 +1,3 @@
-Enable Telemetry on Running SONiC (Test)
-
-1. Edit the config:
-   sudo nano /etc/sonic/config_db.json
-
-2. Add:
-   "FEATURE": {
-       "telemetry": {
-           "state": "enabled"
-       }
-   },
-   "TELEMETRY": {
-       "gnmi": {
-           "port": "9339"
-       }
-   },
-
-3. Validate syntax:
-   python3 -m json.tool /etc/sonic/config_db.json
-
-4. Apply config:
-   sudo config reload -y
-
-5. Verify:
-
-   docker ps | grep telemetry
-
-   sudo netstat -tulnp | grep 9339
-
 ---
 
 Enable Telemetry in SONiC Build
@@ -45,8 +16,9 @@ Enable Telemetry in SONiC Build
            "port": "9339"
        }
    },
+3. Open the rules/config file and add INCLUDE_SYSTEM_TELEMETRY = y
 
-3. Build:
+4. Build:
    make clean
 
    make configure PLATFORM=virtual
