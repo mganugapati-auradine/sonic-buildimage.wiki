@@ -22,7 +22,9 @@ Enable Telemetry on Running SONiC (Test)
    sudo config reload -y
 
 5. Verify:
+
    docker ps | grep telemetry
+
    sudo netstat -tulnp | grep 8080
 
 ---
@@ -52,7 +54,9 @@ Enable Telemetry in SONiC Build
    make target/sonic-vs.img.gz
 
 4. After boot:
+
    docker ps | grep telemetry
+
    sudo netstat -tulnp | grep 8080
 
 
