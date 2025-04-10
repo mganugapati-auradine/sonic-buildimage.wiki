@@ -11,7 +11,7 @@ Enable Telemetry on Running SONiC (Test)
    },
    "TELEMETRY": {
        "gnmi": {
-           "port": "8080"
+           "port": "9339"
        }
    },
 
@@ -42,7 +42,7 @@ Enable Telemetry in SONiC Build
    },
    "TELEMETRY": {
        "gnmi": {
-           "port": "8080"
+           "port": "9339"
        }
    },
 
