@@ -14,6 +14,7 @@ Usage of ./gnmi_cli:
 
 ******SAMPLE COMMAND******
 **In one terminal run**
+
 ./gnmi_cli -a 127.0.0.1:8080 -insecure -t DEVICE_LOCAL \
   -qt s \
   -proto "subscribe: {
@@ -37,6 +38,7 @@ Usage of ./gnmi_cli:
 
 
 **In another terminal run**
+
 sudo config interface shutdown Ethernet0
 sleep 2
 sudo config interface startup Ethernet0
