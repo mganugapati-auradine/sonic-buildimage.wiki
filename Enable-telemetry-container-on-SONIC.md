@@ -1,5 +1,4 @@
 ---
-
 Enable Telemetry in SONiC Build
 
 1. Edit build template:
@@ -19,21 +18,21 @@ Enable Telemetry in SONiC Build
 
 3. Open the rules/config file and modify INCLUDE_SYSTEM_TELEMETRY = y
 
-4. files/build_templates/docker_image_info.j2 
+4. Create the file files/build_templates/docker_image_info.j2 
 
 "telemetry": {
     "container": "docker-sonic-telemetry",
     "options": "--net=host -p 9339:9339"
 }
 
-4. Build:
+5. Build:
    make clean
 
-   make configure PLATFORM=virtual
+   make configure PLATFORM=vs
 
    make target/sonic-vs.img.gz
 
-4. After boot:
+6. After boot:
 
    docker ps | grep telemetry
 
