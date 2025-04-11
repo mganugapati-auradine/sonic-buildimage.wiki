@@ -32,7 +32,9 @@ Enable Telemetry in SONiC Build
 
    make target/sonic-vs.img.gz
 
-6. After boot:
+6. When you start the SONIC make sure to setup host forwarding from port 9339 on the host to 9339 inside the container
+
+7. After boot:
 
    docker ps | grep telemetry
 
