@@ -40,5 +40,7 @@ Usage of ./gnmi_cli:
 **In another terminal run**
 
 sudo config interface shutdown Ethernet0
+
 sleep 2
+
 sudo config interface startup Ethernet0
