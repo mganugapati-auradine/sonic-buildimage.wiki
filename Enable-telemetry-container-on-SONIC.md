@@ -34,6 +34,8 @@
 
 6. When you start the SONIC make sure to setup host forwarding from port 9339 on the host to 9339 inside the container
 
+sudo pkill -f qemu-system- && sleep 1 && sudo qemu-system-x86_64 -enable-kvm -m 8192 -smp 4 -nographic -name sonic-vs -drive file=/home/mganugapati/sonic-buildimage/target/sonic-vs.img,format=qcow2,if=virtio -vga none -virtfs local,path=/home/mganugapati/sonic-buildimage/target,mount_tag=hostshare,security_model=passthrough,id=hostshare -netdev user,id=mynet0,hostfwd=tcp::````**9339-:9339**```` -device e1000,netdev=mynet0
+
 7. After boot:
 
    docker ps | grep telemetry
