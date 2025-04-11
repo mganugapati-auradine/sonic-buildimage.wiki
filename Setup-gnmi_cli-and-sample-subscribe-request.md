@@ -16,7 +16,7 @@ Usage of ./gnmi_cli:
 
 **In one terminal run**
 
-./gnmi_cli -a 127.0.0.1:8080 -insecure -t DEVICE_LOCAL \
+./gnmi_cli -a 127.0.0.1:9339 -insecure -t DEVICE_LOCAL \
   -qt s \
   -proto "subscribe: {
     prefix: {
