@@ -1,7 +1,7 @@
 **Install gnmi_cli on your host VM**
 1. git clone https://github.com/openconfig/gnmi.git
 2. cd ~/gnmi
-3. go build -o gnmi_cli ./cmd/gnmi_cli/gnmi_cli.go
+3. go build -o gnmi_cli ./cmd/gnmi_cli/gnmi_cli.go (You need atleast go 1.22++)
 4. chmod +x gnmi_cli
 5. ./gnmi_cli -h
 You should now finally see:
