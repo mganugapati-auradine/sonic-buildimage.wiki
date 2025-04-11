@@ -16,7 +16,15 @@ Enable Telemetry in SONiC Build
            "port": "9339"
        }
    },
-3. Open the rules/config file and add INCLUDE_SYSTEM_TELEMETRY = y
+
+3. Open the rules/config file and modify INCLUDE_SYSTEM_TELEMETRY = y
+
+4. files/build_templates/docker_image_info.j2 
+
+"telemetry": {
+    "container": "docker-sonic-telemetry",
+    "options": "--net=host -p 9339:9339"
+}
 
 4. Build:
    make clean
