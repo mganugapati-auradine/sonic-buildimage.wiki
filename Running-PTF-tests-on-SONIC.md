@@ -1,3 +1,45 @@
+Create a virtual environment:::
+sudo apt update
+sudo apt install python3-venv -y
+cd ~
+python3 -m venv sonic-venv
+cd pip install --upgrade pip setuptools
+pip install pytest natsort paramiko scapy jinja2 netaddr requests allure-pytest texttable tabulate numpy ipaddr
+pip install pyyaml
+
+pip install six
+pip install ansible
+pip install psutil
+pip install netmiko
+pip install pexpect
+pip install ptf
+pip install grpcio
+
+pip install nnpy
+sudo apt-get update
+sudo apt-get install libnanomsg-dev
+pip install decorator
+
+cat > ../ansible/testbed.csv <<EOF
+conf-name,group-name,topo,ptf_image_name,ptf,ptf_ip,ptf_ipv6,server,vm_base,dut,comment
+vms-sonic-vs,vms,t0,ptf-sai-1,ptf-1,10.0.0.200,,server-1,,sonic-vs,Local testbed with SONiC + PTF on same VM
+EOF
+
+export TEST_INTERFACE_SKIP_CONFIG_DB=True
+
+def critical_services_tracking_list(self):
+    return []
+
+mkdir -p ../ansible/host_vars
+
+cat > ../ansible/host_vars/sonic-vs.yml <<EOF
+basic_facts:
+  hwsku: Force10-S6000
+  asic_type: broadcom
+  platform: x86_64-kvm_x86_64-r0
+EOF
+
+
 1. On your host VM install ansible
         sudo apt install ansible
 
@@ -61,6 +103,23 @@ sonic_latest:
       **sonic_version: vs**
       **sonic_hwsku: vs**
 
+sudo apt-get install bridge-utils uml-utilities
+2. Create Tap Interface and Bridge (host)
+Run once per boot, or create a script like create_sonic_bridge.sh:
+
+bash
+Copy
+Edit
+#!/bin/bash
+
+# Create bridge
+sudo ip link add name br0 type bridge
+sudo ip link set br0 up
+
+# Create tap interface
+sudo ip tuntap add dev tap0 mode tap user $(whoami)
+sudo ip link set tap0 up
+sudo ip link set tap0 master br0
 
 
 4. sudo apt update
@@ -68,5 +127,39 @@ sonic_latest:
 5. sudo apt install sshpass
 
 6. ansible -i inventory sonic-vs -m ping
+You should get a screen like this 
+sonic-vs | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
 
-5.
+7. vi ansible/testbed.csv and edit it to this file
+(sonic-venv) mganugapati@SONICVM:~/sonic-mgmt/tests (master)$ cat  ../ansible/testbed.csv
+conf-name,group-name,topo,switches,ptf_image_name,ptf
+vms-sonic-vs,vms,t0,sonic-vs,ptf-sai-1,ptf-1
+
+8. pip3 install --user --upgrade pytest
+
+9. pip3 install --user natsort
+
+10. pip3 install --user natsort paramiko scapy jinja2 netaddr requests
+
+11. pip3 install --user \
+    pytest \
+    natsort \
+    paramiko \
+    scapy \
+    jinja2 \
+    netaddr \
+    requests \
+    allure-pytest \
+    texttable \
+    tabulate \
+    numpy \
+    ipaddr
+
+
+12. CREA
