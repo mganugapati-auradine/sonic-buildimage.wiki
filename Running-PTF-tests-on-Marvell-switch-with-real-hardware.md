@@ -8,9 +8,16 @@ On the Linux machine::::
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
 8. Start the ptf container
-   cd ansible/roles/test/files/ptftests
-   docker build -t ptf .
-   sudo docker run --rm -dt --name ptf --privileged --network host -v /dev:/dev -v /etc:/etc -v /lib/modules:/lib/modules ptf
+   8.1 Create  ansible/roles/test/files/ptftests/Dockerfile with [this](https://docs.google.com/document/d/1DyupedVniIg41q0H5GO_WLzGN5eooqcknotj13zTE_g/edit?usp=sharing) content
+
+   8.2 cd ansible/roles/test/files/ptftests
+
+   8.3 docker build -t ptf .
+
+   8.4 docker run --name ptf -dit --rm --net=host --cap-add=NET_ADMIN ptf
+
+   8.5 docker ps | grep ptf
+
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
