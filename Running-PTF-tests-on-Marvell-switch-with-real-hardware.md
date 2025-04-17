@@ -1,3 +1,29 @@
+
+On the Linux machine::::
+1. git clone https://github.com/sonic-net/sonic-mgmt.git
+2. cd sonic-mgmt
+3. python3 -m venv sonic-venv
+4. source sonic-venv/bin/activate
+5. [Here](https://docs.google.com/document/d/1R6mXdrJ3tZD-NPmPSp41chE68eQjmfwoL9PJOY6b764/edit?usp=sharing) is a sample requirements.txt file
+6. pip install -r requirements.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Create a virtual environment:::
 sudo apt update
 sudo apt install python3-venv -y
