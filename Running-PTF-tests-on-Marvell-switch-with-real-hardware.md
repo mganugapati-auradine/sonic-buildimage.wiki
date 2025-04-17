@@ -7,11 +7,16 @@ On the Linux machine::::
 5. [Here](https://docs.google.com/document/d/1R6mXdrJ3tZD-NPmPSp41chE68eQjmfwoL9PJOY6b764/edit?usp=sharing) is a sample requirements.txt file
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
-8. Here is a sample ansible/testbed.yaml file
+8. Start the ptf container
+   cd ansible/roles/test/files/ptftests
+   docker build -t ptf .
+   sudo docker run --rm -dt --name ptf --privileged --network host -v /dev:/dev -v /etc:/etc -v /lib/modules:/lib/modules ptf
 
-    8.1 You can determine your sonic_hwsku from: sonic-cfggen -d -v 'DEVICE_METADATA["localhost"]["hwsku"]'
+9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
-    8.2 t0 is short for Topology 0, which is the most basic and commonly used testbed topology in SONiC. 
+    9.1 You can determine your sonic_hwsku from: sonic-cfggen -d -v 'DEVICE_METADATA["localhost"]["hwsku"]'
+
+    9.2 t0 is short for Topology 0, which is the most basic and commonly used testbed topology in SONiC. 
 
                 +-------------------+
                 |      PTF Host     |
@@ -31,7 +36,9 @@ On the Linux machine::::
         t0-64, t0-116 | High-density ToR | Scaling & stress testing
         t1-lag, t0-lag | Same as t0/t1, with LAGs | LAG behavior, hashing
         ptf32, ptf64 | Just PTF container sizes | Used with above
+    8.4 The ptf_ip comes from docker inspect ptf | grep IPAddress
 
+9. 
  
 
 
