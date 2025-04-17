@@ -8,7 +8,9 @@ On the Linux machine::::
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
 8. Here is a sample ansible/testbed.yaml file
+
     8.1 You can determine your sonic_hwsku from: sonic-cfggen -d -v 'DEVICE_METADATA["localhost"]["hwsku"]'
+
     8.2 t0 is short for Topology 0, which is the most basic and commonly used testbed topology in SONiC. 
 
                 +-------------------+
