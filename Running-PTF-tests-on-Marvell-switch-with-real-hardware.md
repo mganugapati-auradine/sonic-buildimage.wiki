@@ -21,17 +21,14 @@ On the Linux machine::::
           |       (Your Marvell switch)      |
           +----------------------------------+
     8.3 Here are the different topologies supported on SONIC.
-            <html><head></head><body>
-Topology | Description | Used For
--- | -- | --
-t0 | Single ToR + Hosts | General testing (routing, ACL, telemetry)
-t1 | Leaf-Spine (ECMP) | Route scaling, ECMP, multi-device testing
-dualtor | Redundant ToRs with MUX | High availability, switchover tests
-t0-64, t0-116 | High-density ToR | Scaling & stress testing
-t1-lag, t0-lag | Same as t0/t1, with LAGs | LAG behavior, hashing
-ptf32, ptf64 | Just PTF container sizes | Used with above
+        
+        t0 | Single ToR + Hosts | General testing (routing, ACL, telemetry)
+        t1 | Leaf-Spine (ECMP) | Route scaling, ECMP, multi-device testing
+        dualtor | Redundant ToRs with MUX | High availability, switchover tests
+        t0-64, t0-116 | High-density ToR | Scaling & stress testing
+        t1-lag, t0-lag | Same as t0/t1, with LAGs | LAG behavior, hashing
+        ptf32, ptf64 | Just PTF container sizes | Used with above
 
-</body></html>
  
 
 
