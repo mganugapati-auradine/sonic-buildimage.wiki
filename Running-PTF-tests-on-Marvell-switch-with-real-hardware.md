@@ -10,6 +10,7 @@ On the Linux machine::::
 8. Here is a sample ansible/testbed.yaml file
     8.1 You can determine your sonic_hwsku from: sonic-cfggen -d -v 'DEVICE_METADATA["localhost"]["hwsku"]'
     8.2 t0 is short for Topology 0, which is the most basic and commonly used testbed topology in SONiC. 
+
                 +-------------------+
                 |      PTF Host     |
                 |  (test generator) |
