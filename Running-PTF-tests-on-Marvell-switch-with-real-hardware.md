@@ -46,192 +46,80 @@ On the Linux machine::::
         ptf32, ptf64 | Just PTF container sizes | Used with above
     8.4 The ptf_ip comes from docker inspect ptf | grep IPAddress
 
-9. 
- 
+9. export ANSIBLE_LIBRARY=$(pwd)/ansible/library
+10. export ANSIBLE_MODULE_UTILS=$(pwd)/ansible/module_utils
+11. cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+12. chmod 600 ~/.ssh/authorized_keys
+13 
 
 
 
+13. vi ansible/group_vars/sonic/sonic-marvell.yml and add 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Create a virtual environment:::
-sudo apt update
-sudo apt install python3-venv -y
-cd ~
-python3 -m venv sonic-venv
-cd pip install --upgrade pip setuptools
-pip install pytest natsort paramiko scapy jinja2 netaddr requests allure-pytest texttable tabulate numpy ipaddr
-pip install pyyaml
-
-pip install six
-pip install ansible
-pip install psutil
-pip install netmiko
-pip install pexpect
-pip install ptf
-pip install grpcio
-
-pip install nnpy
-sudo apt-get update
-sudo apt-get install libnanomsg-dev
-pip install decorator
-
-cat > ../ansible/testbed.csv <<EOF
-conf-name,group-name,topo,ptf_image_name,ptf,ptf_ip,ptf_ipv6,server,vm_base,dut,comment
-vms-sonic-vs,vms,t0,ptf-sai-1,ptf-1,10.0.0.200,,server-1,,sonic-vs,Local testbed with SONiC + PTF on same VM
-EOF
-
-export TEST_INTERFACE_SKIP_CONFIG_DB=True
-
-def critical_services_tracking_list(self):
-    return []
-
-mkdir -p ../ansible/host_vars
-
-cat > ../ansible/host_vars/sonic-vs.yml <<EOF
-basic_facts:
-  hwsku: Force10-S6000
-  asic_type: broadcom
-  platform: x86_64-kvm_x86_64-r0
-EOF
-
-
-1. On your host VM install ansible
-        sudo apt install ansible
-
-2. Install pytest
-sudo apt install python-pytest
-
-3. Edit the ansible/inventory file and update the ansible_host and sonic_vm(ip, login/password). Here is a sample inventory file.
-cat  inventory
-all:
-  children:
-    sonic:
-      children:
-        sonic_latest:
-    leaf_topo_1:
-      hosts:
-        switch1:
-        switch5:
-    ptf:
-******      hosts:******
-        ******ptf-1:******
-          ******ansible_host: 127.0.0.1******
-          ******ansible_connection: local******
-    pdu:
-      hosts:
-        pdu-1:
-          ansible_host: 192.168.9.2
-          protocol: snmp
-        pdu-2:
-          ansible_host: 192.168.9.3
-
-sonic_latest:
-  hosts:
-    switch1:
-      ansible_host: 10.0.0.100
-      sonic_version: v2
-      sonic_hwsku: Force10-S6000
-      pdu_host: pdu-1
-    switch2:
-      ansible_host: 10.0.0.101
-      sonic_version: v2
-      sonic_hwsku: ACS-MSN2700
-      pdu_host: pdu-1
-    switch3:
-      ansible_host: 10.0.0.102
-      sonic_version: v2
-      sonic_hwsku: Force10-S6000
-    switch4:
-      ansible_host: 10.0.0.103
-      sonic_version: v2
-      sonic_hwsku: AS7512
-      sonic_portsku: 32x40
-      pdu_host: pdu-2
-    switch5:
-      ansible_host: 10.0.0.104
-      sonic_version: v2
-      sonic_hwsku: ACS-MSN2700
-    **sonic-vs:**
-      **ansible_host: 10.0.2.15**
-      **ansible_user: admin**
-      **ansible_password: YourPaSsWoRd**
-      **sonic_version: vs**
-      **sonic_hwsku: vs**
-
-sudo apt-get install bridge-utils uml-utilities
-2. Create Tap Interface and Bridge (host)
-Run once per boot, or create a script like create_sonic_bridge.sh:
+Enable passwordless sudo inside the PTF container
+Access the PTF container:
 
 bash
 Copy
 Edit
-#!/bin/bash
+docker exec -it ptf bash
+Run:
 
-# Create bridge
-sudo ip link add name br0 type bridge
-sudo ip link set br0 up
+bash
+Copy
+Edit
+echo "root ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
-# Create tap interface
-sudo ip tuntap add dev tap0 mode tap user $(whoami)
-sudo ip link set tap0 up
-sudo ip link set tap0 master br0
+apt update
+apt install -y sudo
+
+ echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' | sudo tee /etc/sudoers.d/ptfhost
 
 
-4. sudo apt update
 
-5. sudo apt install sshpass
+Add this import at the top of your tests/conftest.py file, near the other imports:
 
-6. ansible -i inventory sonic-vs -m ping
-You should get a screen like this 
-sonic-vs | SUCCESS => {
-    "ansible_facts": {
-        "discovered_interpreter_python": "/usr/bin/python3"
-    },
-    "changed": false,
-    "ping": "pong"
+python
+Copy
+Edit
+from tests.common.errors import RunAnsibleModuleFail
+
+vi tests/conftest.py
+@pytest.fixture(scope="module")
+def gnxi_path(ptfhost):
+    """
+    Determine the correct gnxi path based on the docker-ptf image version.
+    Newer images use /root/gnxi, older ones use /gnxi.
+    """
+    preferred_path = "/root/gnxi/"
+    fallback_path = "/gnxi/"
+
+    try:
+        result = ptfhost.stat(path=preferred_path)
+        if result["stat"].get("exists") and result["stat"].get("isdir"):
+            return preferred_path
+    except RunAnsibleModuleFail:
+        logger.warning(f"Permission denied or path not found: {preferred_path}. Falling back to {fallback_path}")
+
+    return fallback_path
+
+
+
+14. "TELEMETRY": {
+    "gnmi": {
+        "client_auth": "false",
+        "port": "9339"
+    }
 }
 
-7. vi ansible/testbed.csv and edit it to this file
-(sonic-venv) mganugapati@SONICVM:~/sonic-mgmt/tests (master)$ cat  ../ansible/testbed.csv
-conf-name,group-name,topo,switches,ptf_image_name,ptf
-vms-sonic-vs,vms,t0,sonic-vs,ptf-sai-1,ptf-1
 
-8. pip3 install --user --upgrade pytest
-
-9. pip3 install --user natsort
-
-10. pip3 install --user natsort paramiko scapy jinja2 netaddr requests
-
-11. pip3 install --user \
-    pytest \
-    natsort \
-    paramiko \
-    scapy \
-    jinja2 \
-    netaddr \
-    requests \
-    allure-pytest \
-    texttable \
-    tabulate \
-    numpy \
-    ipaddr
+15. Make sure gnmi_cli is installed inside PTF container
+16. install other dependencies
 
 
-12. CREA
+
+
+
+
+
+
