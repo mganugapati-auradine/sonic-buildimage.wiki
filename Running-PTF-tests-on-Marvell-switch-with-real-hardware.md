@@ -116,6 +116,9 @@ def gnxi_path(ptfhost):
 15. Make sure gnmi_cli is installed inside PTF container
 16. install other dependencies
 
+docker exec -it <ptf-container-name> bash
+apt update
+apt install -y procps
 
 
 
