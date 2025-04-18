@@ -50,7 +50,7 @@ On the Linux machine::::
 10. export ANSIBLE_MODULE_UTILS=$(pwd)/ansible/module_utils
 11. cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 12. chmod 600 ~/.ssh/authorized_keys
-13 
+13 env.gnmi_port = 9339
 
 
 
