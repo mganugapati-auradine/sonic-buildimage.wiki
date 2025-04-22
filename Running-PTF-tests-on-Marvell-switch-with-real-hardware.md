@@ -9,6 +9,8 @@ On the Linux machine::::
 5. [Here](https://docs.google.com/document/d/1R6mXdrJ3tZD-NPmPSp41chE68eQjmfwoL9PJOY6b764/edit?usp=sharing) is a sample requirements.txt file
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
+8. find ./tests -type f -name "*.py" -exec sed -i 's/from netmiko\.ssh_exception/from netmiko/g' {} +
+
 8. Start the ptf container
 
    8.1 Create  ansible/roles/test/files/ptftests/Dockerfile with [this](https://docs.google.com/document/d/1DyupedVniIg41q0H5GO_WLzGN5eooqcknotj13zTE_g/edit?usp=sharing) content
