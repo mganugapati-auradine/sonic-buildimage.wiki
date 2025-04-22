@@ -1,5 +1,6 @@
 
 On the Linux machine::::
+
 0. export SONIC_ROOT=$(pwd)
 1. git clone https://github.com/sonic-net/sonic-mgmt.git
 2. cd sonic-mgmt
