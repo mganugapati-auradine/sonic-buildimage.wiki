@@ -1,5 +1,6 @@
 
 On the Linux machine::::
+0. export SONIC_ROOT=$(pwd)
 1. git clone https://github.com/sonic-net/sonic-mgmt.git
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
@@ -46,8 +47,8 @@ On the Linux machine::::
         ptf32, ptf64 | Just PTF container sizes | Used with above
     8.4 The ptf_ip comes from docker inspect ptf | grep IPAddress
 
-9. export ANSIBLE_LIBRARY=$(pwd)/ansible/library
-10. export ANSIBLE_MODULE_UTILS=$(pwd)/ansible/module_utils
+9. export ANSIBLE_LIBRARY=$SONIC_ROOT/ansible/library
+10. export ANSIBLE_MODULE_UTILS=$SONIC_ROOT/ansible/module_utils
 11. cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 12. chmod 600 ~/.ssh/authorized_keys
 13 env.gnmi_port = 9339
