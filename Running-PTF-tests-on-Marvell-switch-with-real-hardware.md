@@ -52,6 +52,19 @@ On the Linux machine::::
 
 9. export ANSIBLE_LIBRARY=$SONIC_ROOT/ansible/library
 10. export ANSIBLE_MODULE_UTILS=$SONIC_ROOT/ansible/module_utils
+11. Create the below two files
+$SONIC_ROOT/ansible/host_vars/sonic-marvell.yml 
+$SONIC_ROOT/ansible/group_vars/sonic/sonic-marvell.yml
+with the below content
+
+sonic_hwsku: dbmvtx9180_64x100G
+sonicadmin_user: admin
+sonicadmin_password: "auradine "
+
+sonicadmin_user: admin
+sonicadmin_password: "auradine "
+
+
 11. cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 12. chmod 600 ~/.ssh/authorized_keys
 13 env.gnmi_port = 9339
