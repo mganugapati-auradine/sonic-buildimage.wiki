@@ -1,15 +1,13 @@
-
-On the Linux machine::::
+**On the Linux box::::**
 
 0. export SONIC_ROOT=$(pwd)
-1. git clone https://github.com/sonic-net/sonic-mgmt.git
+1. git clone git@github.com:Auradine/sonic-mgmt.git
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
 4. source sonic-venv/bin/activate
 5. [Here](https://docs.google.com/document/d/1R6mXdrJ3tZD-NPmPSp41chE68eQjmfwoL9PJOY6b764/edit?usp=sharing) is a sample requirements.txt file
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
-8. find ./tests -type f -name "*.py" -exec sed -i 's/from netmiko\.ssh_exception/from netmiko/g' {} +
 
 8. Start the ptf container
 
@@ -52,22 +50,3 @@ On the Linux machine::::
 
 9. export ANSIBLE_LIBRARY=$SONIC_ROOT/ansible/library
 10. export ANSIBLE_MODULE_UTILS=$SONIC_ROOT/ansible/module_utils
-11. Create the below two files
-$SONIC_ROOT/ansible/host_vars/sonic-marvell.yml 
-$SONIC_ROOT/ansible/group_vars/sonic/sonic-marvell.yml
-with the below content
-
-sonic_hwsku: dbmvtx9180_64x100G
-sonicadmin_user: admin
-sonicadmin_password: "auradine "
-
-sonicadmin_user: admin
-sonicadmin_password: "auradine "
-
-
-12. vi ansible/group_vars/sonic/sonic-marvell.yml and add 
-
-
-
-
-
