@@ -12,7 +12,8 @@
    },
    "TELEMETRY": {
        "gnmi": {
-           "port": "9339"
+           "port": "9339",
+           "client_auth": "false"
        }
    },
 
