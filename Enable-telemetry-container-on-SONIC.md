@@ -23,7 +23,7 @@
 
 "telemetry": {
     "container": "docker-sonic-telemetry",
-    "options": "--net=host -p 9339:9339"
+    "options": "--net=host -p 50051:50051"
 }
 
 5. Build:
