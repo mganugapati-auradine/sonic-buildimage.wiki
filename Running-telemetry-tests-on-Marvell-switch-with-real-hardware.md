@@ -15,7 +15,7 @@
 
    8.2 docker build -t ptf .
 
-   8.3 docker run --name ptf -dit --rm --net=host --cap-add=NET_ADMIN ptf
+   8.3 docker run --name ptf-1 -dit --net=host --cap-add=NET_ADMIN ptf-1 bash
 
    8.4 docker ps | grep ptf
 
