@@ -11,13 +11,11 @@
 
 8. Start the ptf container
 
-   8.1 cd ansible/roles/test/files/ptftests
+   8.1 docker build -t ptftests-mganugapati -f tests/ptftests/Dockerfile .
 
-   8.2 docker build -t ptf .
+   8.2 docker run --name ptf-1 -dit --net=host --cap-add=NET_ADMIN ptf-1 bash
 
-   8.3 docker run --name ptf-1 -dit --net=host --cap-add=NET_ADMIN ptf-1 bash
-
-   8.4 docker ps | grep ptf
+   8.3 docker ps | grep ptf
 
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
