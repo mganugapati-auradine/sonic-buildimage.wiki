@@ -12,11 +12,11 @@
 8. Start the ptf container
    8.1 Go to sonic-mgmt folder
 
-   8.2 docker build -t ptftests-mganugapati -f tests/Dockerfile .
+   8.2 docker build -t <CONTAINER_NAME> -f tests/Dockerfile .
 
    8.3 docker run --name <CONTAINER_NAME> -dit --net=host --cap-add=NET_ADMIN <CONTAINER_NAME>  bash
 
-   8.4 docker ps | grep ptf
+   8.4 docker ps | grep <CONTAINER_NAME>
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
