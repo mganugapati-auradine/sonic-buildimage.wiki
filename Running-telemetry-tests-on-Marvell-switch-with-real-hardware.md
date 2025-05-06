@@ -46,6 +46,11 @@
 
 9. export ANSIBLE_LIBRARY=$SONIC_ROOT/ansible/library
 10. export ANSIBLE_MODULE_UTILS=$SONIC_ROOT/ansible/module_utils
-11. Running a single test
+11. export ANSIBLE_CONNECTION_PLUGINS=${SONIC_ROOT}/ansible/plugins/connection                                                                                                        
+12. export ANSIBLE_CONFIG=${SONIC_ROOT}/ansible.cfg                                                                                                                                   
+13. export ANSIBLE_LIBRARY=${SONIC_ROOT}/ansible/library                                                                                                                             
+14. export ANSIBLE_MODULE_UTILS=${SONIC_ROOT}/ansible/module_utils
+
+15. Running a single test
 
  pytest ./tests/telemetry/test_telemetry.py   --inventory ./ansible/inventory.yaml   --host-pattern sonic-marvell   --testbed marvell-testbed   --testbed_file ./ansible/testbed.yaml   --log-cli-level info   --disable_loganalyzer      --skip_sanity   --mark-conditions-files tests/common/plugins/conditional_mark/conditions/skip_criteria.yml
