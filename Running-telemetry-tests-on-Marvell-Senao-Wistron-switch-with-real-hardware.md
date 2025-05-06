@@ -54,3 +54,8 @@
 15. Running a single test
 
  pytest ./tests/telemetry/test_telemetry.py   --inventory ./ansible/inventory.yaml   --host-pattern sonic-marvell   --testbed marvell-testbed   --testbed_file ./ansible/testbed.yaml   --log-cli-level info   --disable_loganalyzer      --skip_sanity   --mark-conditions-files tests/common/plugins/conditional_mark/conditions/skip_criteria.yml
+
+16. For VLAN related tests please run the following commands before running the test.
+admin@sonic:~$ sudo config vlan add 1000
+admin@sonic:~$ sudo config vlan member add 1000 Ethernet0
+admin@sonic:~$ sudo config interface ip add Vlan1000 192.168.0.1/24
