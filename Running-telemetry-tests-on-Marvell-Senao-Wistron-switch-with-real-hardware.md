@@ -1,7 +1,7 @@
 **On the Linux box::::**
 
 0. export SONIC_ROOT=$(pwd)
-1. git clone git@github.com:Auradine/sonic-mgmt.git
+1. git clone -b mganugapati/sonic-mgmt git@github.com:Auradine/sonic-mgmt.git
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
 4. source sonic-venv/bin/activate
@@ -11,12 +11,14 @@
 
 8. Start the ptf container
    8.1 Go to sonic-mgmt folder
+ 
+   8.2 cd sonic-mgmt
 
-   8.2 docker build -t <CONTAINER_NAME> -f tests/Dockerfile .
+   8.3 docker build -t <CONTAINER_NAME> -f tests/Dockerfile .
 
-   8.3 docker run --name <CONTAINER_NAME> -dit --net=host --cap-add=NET_ADMIN <CONTAINER_NAME>  bash
+   8.4 docker run --name <CONTAINER_NAME> -dit --net=host --cap-add=NET_ADMIN <CONTAINER_NAME>  bash
 
-   8.4 docker ps | grep <CONTAINER_NAME>
+   8.5 docker ps | grep <CONTAINER_NAME>
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
@@ -52,8 +54,9 @@
 14. export ANSIBLE_MODULE_UTILS=${SONIC_ROOT}/ansible/module_utils
 
 15. Running a single test
+ cd tests (This is important)
 
- pytest ./tests/telemetry/test_telemetry.py   --inventory ./ansible/inventory.yaml   --host-pattern sonic-marvell   --testbed marvell-testbed   --testbed_file ./ansible/testbed.yaml   --log-cli-level info   --disable_loganalyzer      --skip_sanity   --mark-conditions-files tests/common/plugins/conditional_mark/conditions/skip_criteria.yml
+ pytest --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern sonic-senao   --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
 
 16. For VLAN related tests please run the following commands before running the test.
 admin@sonic:~$ sudo config vlan add 1000
