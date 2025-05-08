@@ -63,8 +63,8 @@
 
 Please run the following commands before running the test.
 
-admin@sonic:~$ sudo config vlan add 1000
+sudo config vlan add 1000
 
-admin@sonic:~$ sudo config vlan member add 1000 Ethernet0
+sudo config vlan member add 1000 Ethernet0
 
-admin@sonic:~$ sudo config interface ip add Vlan1000 192.168.0.1/24
+sudo config interface ip add Vlan1000 192.168.0.1/24
