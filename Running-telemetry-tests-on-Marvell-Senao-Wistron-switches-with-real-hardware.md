@@ -5,7 +5,7 @@
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
 4. source sonic-venv/bin/activate
-5. The requirements file is present in the sonic-mgmt folder
+5. The requirements file is present in the root directory of sonic-mgmt folder
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
 
