@@ -60,7 +60,11 @@
  pytest --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern sonic-senao   --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
 
 ### For VLAN related tests. ###
+
 Please run the following commands before running the test.
+
 admin@sonic:~$ sudo config vlan add 1000
+
 admin@sonic:~$ sudo config vlan member add 1000 Ethernet0
+
 admin@sonic:~$ sudo config interface ip add Vlan1000 192.168.0.1/24
