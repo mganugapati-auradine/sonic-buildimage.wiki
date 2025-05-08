@@ -5,7 +5,7 @@
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
 4. source sonic-venv/bin/activate
-5. [Here](https://docs.google.com/document/d/1R6mXdrJ3tZD-NPmPSp41chE68eQjmfwoL9PJOY6b764/edit?usp=sharing) is a sample requirements.txt file
+5. The requirements file is present in the sonic-mgmt folder
 6. pip install -r requirements.txt
 7. [Here](https://docs.google.com/document/d/12g8u4b-2QWLOVPlV6AXYEdGeXAAGNYRD2NjXidfmpAo/edit?usp=sharing) is a sample ansible/inventory file
 
@@ -14,11 +14,7 @@
  
    8.2 cd sonic-mgmt
 
-   8.3 docker build -t <CONTAINER_NAME> -f tests/Dockerfile .
-
-   8.4 docker run --name <CONTAINER_NAME> -dit --net=host --cap-add=NET_ADMIN <CONTAINER_NAME>  bash
-
-   8.5 docker ps | grep <CONTAINER_NAME>
+   8.3 ./start_ptf_container.sh(make sure the ptf container starts without any errors).
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
@@ -46,6 +42,9 @@
         ptf32, ptf64 | Just PTF container sizes | Used with above
     8.4 The ptf_ip comes from docker inspect ptf | grep IPAddress
 
+
+
+### The below environmental variables should be added to the .bashrc file #####
 9. export ANSIBLE_LIBRARY=$SONIC_ROOT/ansible/library
 10. export ANSIBLE_MODULE_UTILS=$SONIC_ROOT/ansible/module_utils
 11. export ANSIBLE_CONNECTION_PLUGINS=${SONIC_ROOT}/ansible/plugins/connection                                                                                                        
@@ -53,7 +52,8 @@
 13. export ANSIBLE_LIBRARY=${SONIC_ROOT}/ansible/library                                                                                                                             
 14. export ANSIBLE_MODULE_UTILS=${SONIC_ROOT}/ansible/module_utils
 
-15. Running a single test
+###  Running a single test. #####
+
 
  cd tests (This is important)
 
