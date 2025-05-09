@@ -21,11 +21,16 @@ One machine runs both PTF container and orchestrates tests. It makes it simple t
 **4. How do we configure topology based? **
 Configuring topologies for running different SONiC-based tests involves setting up the testbed definition, inventory, and required variables. This is done through a combination of testbed.yaml and inventory.yaml.
 
-5. Draw topologies with details for T0 and T1
+**5. Draw topologies with details for T0 and T1**
 
 
-PTF - control plane vs dataplane tests 
-Identify tests that can run in on t0 topology with existing equipment
-sonic community tests — ? 
-tl10 800 g ports?
-topology for spytest — how many ixia ports?
+**6. Can you divide the tests into control plane vs dataplane tests **
+https://github.com/sonic-net/SONiC/wiki/Testing-Guide/767afb416aa7b0030ca78da116e0c4570265b901
+
+**7. Identify sonic community tests?**
+ ptftests -> 
+ spytests -> 
+ All tests  ->
+
+**8. Topology for spytest — how many ixia ports?**
+https://github.com/sonic-net/sonic-mgmt/blob/master/spytest/Doc/topo.png
