@@ -38,7 +38,7 @@ https://github.com/sonic-net/SONiC/wiki/Testing-Guide/767afb416aa7b0030ca78da116
 
  ptftests -> https://github.com/Auradine/sonic-mgmt/tree/master/ansible/roles/test/files/ptftests
 
- spytests -> 
+ spytests -> https://github.com/Auradine/sonic-mgmt/tree/dd5b8e47c1cf82b49d04877c00ea2dbdc9e8ebb5/spytest 
 
  All tests  -> https://github.com/Auradine/sonic-mgmt/tree/master/tests
 
