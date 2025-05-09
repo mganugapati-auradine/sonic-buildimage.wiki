@@ -27,7 +27,7 @@ Configuring topologies for running different SONiC-based tests involves setting 
 
 ****5. Draw topologies with details for T0 and T1****
 
-
+Please refer to slide#6 of https://docs.google.com/presentation/d/1xFWAxOunpsz0v6dS5qmb8-_bSRFEf2NE/edit?slide=id.g3568c548fdc_0_0#slide=id.g3568c548fdc_0_0
 
 ****6. Can you divide the tests into control plane vs dataplane tests****
 
@@ -36,9 +36,9 @@ https://github.com/sonic-net/SONiC/wiki/Testing-Guide/767afb416aa7b0030ca78da116
 
 ****7. Identify sonic community tests?****
 
- ptftests -> 
+ ptftests -> https://github.com/Auradine/sonic-mgmt/tree/master/ansible/roles/test/files/ptftests
  spytests -> 
- All tests  ->
+ All tests  -> https://github.com/Auradine/sonic-mgmt/tree/master/tests
 
 ****8. Topology for spytest — how many ixia ports?****
 
