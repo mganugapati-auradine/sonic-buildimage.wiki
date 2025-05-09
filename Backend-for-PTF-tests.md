@@ -3,7 +3,7 @@
 
 Action items from presentation:
 
-****1. Is there an order in which we should run the ptftests so that we are compatible with other vendors ?****
+****1. Is there an order in which we should run the ptftests so that we are compatible with other vendors ? ****
 
 There is no strict pre-defined order enforced for all the tests listed in the YAML structure you shared. The tests can typically be run independently or in parallel — unless they share or modify common system state. Most of the tests are self contained and stateless.
 
