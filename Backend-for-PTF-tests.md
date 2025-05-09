@@ -37,7 +37,9 @@ https://github.com/sonic-net/SONiC/wiki/Testing-Guide/767afb416aa7b0030ca78da116
 ****7. Identify sonic community tests?****
 
  ptftests -> https://github.com/Auradine/sonic-mgmt/tree/master/ansible/roles/test/files/ptftests
+
  spytests -> 
+
  All tests  -> https://github.com/Auradine/sonic-mgmt/tree/master/tests
 
 ****8. Topology for spytest — how many ixia ports?****
