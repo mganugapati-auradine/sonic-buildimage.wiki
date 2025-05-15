@@ -57,7 +57,7 @@
 
  cd tests (This is important)
 
- pytest --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern sonic-senao   --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
+ pytest --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern all  --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
 
 ### For VLAN related tests. ###
 
