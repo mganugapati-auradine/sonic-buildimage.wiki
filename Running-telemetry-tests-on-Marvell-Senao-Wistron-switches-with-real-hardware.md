@@ -54,10 +54,11 @@
 
 ###  Running a single test. #####
 
+ rm -rf .pytest_cache tests/_cache
 
  cd tests (This is important)
 
- pytest  --cache-clear --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern all  --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
+ pytest  --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern all  --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
 
 ### For VLAN related tests. ###
 
