@@ -14,7 +14,7 @@
  
    8.2 cd sonic-mgmt
 
-   8.3 ./start_ptf_container.sh(make sure the ptf container starts without any errors).
+   8.3 ./start_ptf_container.sh <CONTAINER_NAME>
 
 9. [Here](https://docs.google.com/document/d/1TX0MEC8vZ8TbydHNZ72tbYIvoFvCH6i4U3UWvAGt4Gc/edit?usp=sharing) is a sample ansible/testbed.yaml file
 
