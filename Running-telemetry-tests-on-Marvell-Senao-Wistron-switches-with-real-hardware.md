@@ -1,7 +1,7 @@
 **On the Linux box::::**
 
 0. export SONIC_ROOT=$(pwd)
-1. git clone -b mganugapati/sonic-mgmt git@github.com:Auradine/sonic-mgmt.git
+1. git clone -b aurion_ptf_tests git@github.com:Auradine/aurion-sonic-mgmt.git
 2. cd sonic-mgmt
 3. python3 -m venv sonic-venv
 4. source sonic-venv/bin/activate
@@ -58,7 +58,7 @@
 
  cd tests (This is important)
 
- pytest  --capture=tee-sys  ./fib/test_fib.py  --inventory ./../ansible/inventory.yaml   --host-pattern sonic-wistron  --testbed senao-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
+ pytest  --capture=tee-sys  ./radv/test_radv_run.py  --inventory ./../ansible/inventory.yaml   --host-pattern sonic-wistron  --testbed wistron-testbed   --testbed_file ./../ansible/testbed.yaml   --disable_loganalyzer   --skip_sanity   -vvvv --mark-conditions-files ./common/plugins/conditional_mark/conditions/skip_criteria.yml
 
 ### For VLAN related tests. ###
 
