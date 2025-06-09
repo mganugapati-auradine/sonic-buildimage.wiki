@@ -69,3 +69,35 @@ sudo config vlan add 1000
 sudo config vlan member add 1000 Ethernet0
 
 sudo config interface ip add Vlan1000 192.168.0.1/24
+
+
+
+
+
+
+
+
+
+#### Create topology ########
+1. Start docker-sonic-mgmt container.
+2. Create 32 vlan interfaces on the linux-server 
+
+#!/bin/bash
+BASE_IF="enp23s0f0np0"
+for i in $(seq 0 31); do
+    SUBIF="$BASE_IF.$i"
+    echo "Creating $SUBIF using macvlan"
+    sudo ip link add $SUBIF link $BASE_IF type macvlan mode bridge
+    sudo ip link set $SUBIF up
+done
+
+
+3. 28 of these interfaces connect to PTF  --> 
+   4 of these interface connnect to VMs.  --> 
+
+4. 
+
+
+
+
+
