@@ -3,7 +3,7 @@ ssh to linux box:
 login: auralink
 password: Aur@l1nk@1!
 
-Build docker-ptf image
+Build docker-ptf image /* This step can skipped for now because we built image and copied them to /data/docker_images */
 1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
 2. cd sonic-buildimage
 3. make configure PLATFORM=vs ;#takes about 1 hour or more
@@ -11,7 +11,7 @@ Build docker-ptf image
 5. docker load < docker-ptf.gz
 
 
-Build docker-sonic-mgmt images
+Build docker-sonic-mgmt images /* This step can skipped for now because we built image and copied them to /data/docker_images */
 1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
 2. cd sonic-buildimage
 3. make configure PLATFORM=generic
@@ -22,9 +22,10 @@ Build docker-sonic-mgmt images
 2. git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 3.  docker run -it -d --name sonic-mgmt -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/var/AzDevOps docker-sonic-mgmt bash
 4. docker exec -it sonic-mgmt bash
-5. cd /var/AzDevOps
-6. You should see your sonic-mgmt repo here inside the container.
-7. cd sonic-mgmt/ansible
+5. sudo su
+6. cd /var/AzDevOps
+7. You should see your sonic-mgmt repo here inside the container.
+8. cd sonic-mgmt/ansible
 
 If you want to clean up your previous configuration (just to be safe) please run remove-topo before running add-topo
 1. Get the management interface name on the linux box on which you want the subinterfaces. You can get it from running the command "ifconfig -a" and lets calls it "enp23s0f0np0" for the time being.
