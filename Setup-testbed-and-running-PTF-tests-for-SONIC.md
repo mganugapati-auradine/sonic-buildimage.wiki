@@ -20,18 +20,17 @@ Build docker-sonic-mgmt images
 
 1. cd /data/mount_to_container 
 2. git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
-3. docker run -it --name sonic-mgmt \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v $PWD:/var/AzDevOps \
-  docker-sonic-mgmt bash
-4. docker exec -it docker-sonic-mgmt bash
+3.  docker run -it -d --name sonic-mgmt -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/var/AzDevOps docker-sonic-mgmt bash
+4. docker exec -it sonic-mgmt bash
 5. cd /var/AzDevOps
 6. You should see your sonic-mgmt repo here inside the container.
+7. cd sonic-mgmt
 
-
-
-add-topo
-
+If you want to clean up your previous configuration (just to be safe) please run remove-topo before running add-topo
 
 remove-topo
+1. ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ./password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+
+add-topo
+1. export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 
