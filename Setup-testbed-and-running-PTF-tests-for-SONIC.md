@@ -72,7 +72,7 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 
 2. Run cleanup scripts:
    ```bash
-   ./ansible/scripts/remove_add_vlan_interfaces_on_host.sh
+   ./ansible/scripts/remove_add_vlan_interfaces_on_host.sh ## This step needs to be run outside the container and on the host
 
    ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ../tests/scripts/password.txt \
        -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
