@@ -1,39 +1,77 @@
-ssh to linux box:
-ip address: 10.30.0.61
-login: auralink
-password: Aur@l1nk@1!
 
-Build docker-ptf image /* This step can skipped for now because we built image and copied them to /data/docker_images */
-1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
-2. cd sonic-buildimage
-3. make configure PLATFORM=vs ;#takes about 1 hour or more
-4. make target/docker-ptf.gz
-5. docker load < docker-ptf.gz
+🔐 SSH Access to Linux Host
+IP Address: 10.30.0.61
 
+Username: auralink
 
-Build docker-sonic-mgmt images /* This step can skipped for now because we built image and copied them to /data/docker_images */
-1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
-2. cd sonic-buildimage
-3. make configure PLATFORM=generic
-4. make target/docker-sonic-mgmt.gz
-5. docker load < docker-sonic-mgmt.gz
+Password: Aur@l1nk@1!
 
-1. cd /data/mount_to_container 
-2. git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
-3.  docker run -it -d --name sonic-mgmt -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/var/AzDevOps docker-sonic-mgmt bash
-4. docker exec -it sonic-mgmt bash
-5. sudo su
-6. cd /var/AzDevOps      ## You should see your sonic-mgmt repo here inside the container.
-8. cd sonic-mgmt/ansible
+🛠️ Build docker-ptf Image
+(Optional – Can be skipped if prebuilt images are already available at /data/docker_images)
 
-If you want to clean up your previous configuration (just to be safe) please run remove-topo before running add-topo
-1. Get the management interface name on the linux box on which you want the subinterfaces. You can get it from running the command "ifconfig -a" and lets calls it "enp23s0f0np0" for the time being.
+bash
+Copy
+Edit
+git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
+cd sonic-buildimage
+make configure PLATFORM=vs       # May take ~1 hour
+make target/docker-ptf.gz
+docker load < docker-ptf.gz
+🛠️ Build docker-sonic-mgmt Image
+(Optional – Can be skipped if prebuilt images are already available at /data/docker_images)
 
-remove-topo
-1.  ./ansible/scripts/remove_add_vlan_interfaces_on_host.sh
-2. ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ./scripts/password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+bash
+Copy
+Edit
+git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
+cd sonic-buildimage
+make configure PLATFORM=generic
+make target/docker-sonic-mgmt.gz
+docker load < docker-sonic-mgmt.gz
+🚀 Start and Access docker-sonic-mgmt Container
+bash
+Copy
+Edit
+cd /data/mount_to_container
+git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 
-add-topo
-1. export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
-2. ./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ./scripts/password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+docker run -it -d --name sonic-mgmt \
+    -v /var/run/docker.sock:/var/run/docker.sock \
+    -v $PWD:/var/AzDevOps \
+    docker-sonic-mgmt bash
 
+docker exec -it sonic-mgmt bash
+sudo su
+cd /var/AzDevOps/sonic-mgmt/ansible
+You should now be inside the sonic-mgmt repo within the container.
+
+🧹 Cleanup (Run before add-topo to reset previous config)
+Identify Management Interface on the Linux host (e.g., enp23s0f0np0):
+
+bash
+Copy
+Edit
+ifconfig -a
+Run Cleanup Scripts:
+
+bash
+Copy
+Edit
+./ansible/scripts/remove_add_vlan_interfaces_on_host.sh
+./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ../tests/scripts/password.txt \
+    -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+➕ Add Testbed Topology
+Set Docker PTF Image Environment Variable:
+
+bash
+Copy
+Edit
+export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
+Add Topology:
+
+bash
+Copy
+Edit
+./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ../tests/scripts/password.txt \
+    -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+Let me know if you'd like to add a section on troubleshooting, verifying setup, or next steps like running a test case.
