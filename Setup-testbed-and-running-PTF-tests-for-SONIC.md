@@ -33,4 +33,5 @@ remove-topo
 
 add-topo
 1. export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
+2. ./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ./password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
 
