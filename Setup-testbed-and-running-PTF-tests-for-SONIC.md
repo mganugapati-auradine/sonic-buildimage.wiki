@@ -1,5 +1,6 @@
 ssh to linux box:
-10.30.0.61
+
+ip address: 10.30.0.61
 login: auralink
 password: Aur@l1nk@1!
 
