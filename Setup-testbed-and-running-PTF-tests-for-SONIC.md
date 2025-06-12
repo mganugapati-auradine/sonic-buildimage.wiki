@@ -23,8 +23,7 @@ Build docker-sonic-mgmt images /* This step can skipped for now because we built
 3.  docker run -it -d --name sonic-mgmt -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/var/AzDevOps docker-sonic-mgmt bash
 4. docker exec -it sonic-mgmt bash
 5. sudo su
-6. cd /var/AzDevOps
-7. You should see your sonic-mgmt repo here inside the container.
+6. cd /var/AzDevOps      ## You should see your sonic-mgmt repo here inside the container.
 8. cd sonic-mgmt/ansible
 
 If you want to clean up your previous configuration (just to be safe) please run remove-topo before running add-topo
