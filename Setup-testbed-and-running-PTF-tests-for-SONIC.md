@@ -46,6 +46,9 @@ cd /data/mount_to_container
 # Clone custom sonic-mgmt branch
 git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 
+# Go to tests/scripts and run the following commands to refresh the vlan interfaces(delete/add).
+./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh
+
 # Launch container
 docker run -it -d --name sonic-mgmt \
     -v /var/run/docker.sock:/var/run/docker.sock \
@@ -72,7 +75,6 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 
 2. Run cleanup scripts:
    ```bash
-   ./ansible/scripts/remove_add_vlan_interfaces_on_host.sh ## This step needs to be run outside the container and on the host
 
    ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ../tests/scripts/password.txt \
        -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
