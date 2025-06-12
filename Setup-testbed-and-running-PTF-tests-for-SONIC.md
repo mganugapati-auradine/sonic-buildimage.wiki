@@ -1,0 +1,37 @@
+ssh to linux box:
+10.30.0.61
+login: auralink
+password: Aur@l1nk@1!
+
+Build docker-ptf image
+1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
+2. cd sonic-buildimage
+3. make configure PLATFORM=vs ;#takes about 1 hour or more
+4. make target/docker-ptf.gz
+5. docker load < docker-ptf.gz
+
+
+Build docker-sonic-mgmt images
+1. git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
+2. cd sonic-buildimage
+3. make configure PLATFORM=generic
+4. make target/docker-sonic-mgmt.gz
+5. docker load < docker-sonic-mgmt.gz
+
+1. cd /data/mount_to_container 
+2. git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
+3. docker run -it --name sonic-mgmt \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v $PWD:/var/AzDevOps \
+  docker-sonic-mgmt bash
+4. docker exec -it docker-sonic-mgmt bash
+5. cd /var/AzDevOps
+6. You should see your sonic-mgmt repo here inside the container.
+
+
+
+add-topo
+
+
+remove-topo
+
