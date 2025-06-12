@@ -1,7 +1,9 @@
 ssh to linux box:
 
 ip address: 10.30.0.61
+
 login: auralink
+
 password: Aur@l1nk@1!
 
 Build docker-ptf image /* This step can skipped for now because we built image and copied them to /data/docker_images */
