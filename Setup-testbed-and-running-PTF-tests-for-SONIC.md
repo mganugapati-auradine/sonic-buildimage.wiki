@@ -19,7 +19,7 @@ Build docker-sonic-mgmt images
 5. docker load < docker-sonic-mgmt.gz
 
 1. cd /data/mount_to_container 
-2. git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
+2. git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 3. docker run -it --name sonic-mgmt \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v $PWD:/var/AzDevOps \
