@@ -31,9 +31,9 @@ If you want to clean up your previous configuration (just to be safe) please run
 
 remove-topo
 1.  ./ansible/scripts/remove_add_vlan_interfaces_on_host.sh
-2. ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ./password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+2. ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ./scripts/password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
 
 add-topo
 1. export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
-2. ./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ./password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+2. ./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ./scripts/password.txt -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
 
