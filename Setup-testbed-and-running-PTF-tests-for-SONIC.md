@@ -77,7 +77,7 @@ cd /var/AzDevOps/sonic-mgmt/ansible
    ```bash
 
    ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ../tests/scripts/password.txt \
-       -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+       -e ptf_imagetag=latest -vvvv
    ```
 
 ---
@@ -88,5 +88,5 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 
 ./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ../tests/scripts/password.txt \
-    -e ptf_imagetag=latest -vvvv -l STR-ACS-SERV-01
+    -e ptf_imagetag=latest -vvvv
 ```
