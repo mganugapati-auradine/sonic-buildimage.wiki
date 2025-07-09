@@ -59,6 +59,10 @@ docker run -it -d --name sonic-mgmt \
 docker exec -it sonic-mgmt bash
 sudo su
 
+# Generate the SSH key and copy to the authorized_keys file on the same test server.
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa
+cat  ~/.ssh/id_rsa  >> ~/.ssh/authorized_keys (This step could sound ridiculous but needed because the test server connects to itself).
+
 # Navigate to sonic-mgmt repo
 cd /var/AzDevOps/sonic-mgmt/ansible
 ```
