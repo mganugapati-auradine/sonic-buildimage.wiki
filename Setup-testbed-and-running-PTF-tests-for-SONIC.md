@@ -80,8 +80,7 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 2. Run cleanup scripts:
    ```bash
 
-   ./testbed-cli.sh -m veos -k ceos remove-topo wistron_testbed ../tests/scripts/password.txt \
-       -e ptf_imagetag=latest -vvvv
+   ./testbed-cli.sh -m veos -k ceos remove-topo <TOPO_NAME> ./password.txt   -e ptf_imagetag=latest -vvvv
    ```
 
 ---
@@ -91,6 +90,6 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 ```bash
 export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 
-./testbed-cli.sh -m veos -k ceos add-topo wistron_testbed ../tests/scripts/password.txt \
+./testbed-cli.sh -m veos -k ceos add-topo <TOPO_NAME> ./password.txt \
     -e ptf_imagetag=latest -vvvv
 ```
