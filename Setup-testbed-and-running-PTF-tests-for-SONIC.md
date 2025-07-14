@@ -60,8 +60,8 @@ docker exec -it sonic-mgmt bash
 sudo su
 
 # Generate the SSH key and copy to the authorized_keys file on the same test server.
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa
-cat  ~/.ssh/id_rsa  >> ~/.ssh/authorized_keys (This step could sound ridiculous but needed because the test server connects to itself).
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa.pub (This step should be done inside the sonic-mgmt container)
+copy the above file to ~/.ssh/authorized_keys outside the container (This step could sound ridiculous but needed because the test server connects to itself).
 
 # Navigate to sonic-mgmt repo
 cd /var/AzDevOps/sonic-mgmt/ansible
@@ -93,3 +93,16 @@ export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 ./testbed-cli.sh -m veos -k ceos add-topo <TOPO_NAME> ./password.txt \
     -e ptf_imagetag=latest -vvvv
 ```
+
+
+---
+
+## ➕ Run a test
+
+```bash
+1. Go inside the tests folder inside the sonic-mgmt repo.
+
+2. Run test --> bash ./run_tests.sh -d sonic_wistron -f ../ansible/testbed.yaml -i ../ansible/veos -k debug -l debug -p logs -c "lldp/test_lldp_syncd.py::test_lldp_entry_table_after_syncd_orchagent" -n wistron_testbed_t0_ngty -e "--skip_sanity" -u
+
+```
+
