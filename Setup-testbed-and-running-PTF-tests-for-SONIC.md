@@ -105,7 +105,7 @@ export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 ```bash
 1. Go inside the tests folder inside the sonic-mgmt repo.
 
-2. Run test --> bash ./run_tests.sh -d sonic_wistron -f ../ansible/testbed.yaml -i ../ansible/veos -k debug -l debug -p logs -c "lldp/test_lldp_syncd.py::test_lldp_entry_table_after_syncd_orchagent" -n wistron_testbed_t0_ngty -e "--skip_sanity" -u
+2. Run test --> bash ./run_tests.sh -d upscalelab1-spine1 -f ../ansible/testbed.yaml -i ../ansible/veos -k debug -l debug -p logs -c "lldp/test_lldp_syncd.py::test_lldp_entry_table_after_syncd_orchagent" -n wistron_testbed_t0_ngty -e "--skip_sanity" -u
 
 ```
 
