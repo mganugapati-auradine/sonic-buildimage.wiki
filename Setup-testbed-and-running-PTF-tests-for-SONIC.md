@@ -60,7 +60,7 @@ docker exec -it sonic-mgmt bash
 sudo su
 
 # Generate the SSH key and copy to the authorized_keys file on the same test server.
-ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa.pub (This step should be done inside the sonic-mgmt container)
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa(This step should be done inside the sonic-mgmt container)
 copy the above file to ~/.ssh/authorized_keys outside the container (This step could sound ridiculous but needed because the test server connects to itself).
 
 # Navigate to sonic-mgmt repo
