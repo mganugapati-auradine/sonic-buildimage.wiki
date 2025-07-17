@@ -41,22 +41,24 @@ docker load < docker-sonic-mgmt.gz
 ## 🚀 Start and Access `docker-sonic-mgmt` Container
 
 ```bash
-cd /data/mount_to_container
+cd /data/
+mkdir /data/<YOUR_DIR>
+cd /data/<YOUR_DIR>
 
 # Clone custom sonic-mgmt branch
-git clone -b mganugapati/auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
+git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 
 # Go to tests/scripts and run the following commands to refresh the vlan interfaces(delete/add).
 ./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh
 
 # Launch container
-docker run -it -d --name sonic-mgmt \
+docker run -it -d --name <CONTAINER_NAME>\
     -v /var/run/docker.sock:/var/run/docker.sock \
     -v $PWD:/var/AzDevOps \
     docker-sonic-mgmt bash
 
 # Enter container and switch to root
-docker exec -it sonic-mgmt bash
+docker exec -it <CONTAINER_NAME> bash
 sudo su
 
 # Generate the SSH key and copy to the authorized_keys file on the same test server.
