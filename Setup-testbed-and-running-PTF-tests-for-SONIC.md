@@ -49,7 +49,7 @@ cd /data/<YOUR_DIR>
 git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 
 # Go to tests/scripts and run the following commands to refresh the vlan interfaces(delete/add).
-./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh (IMPORTANT: Change the BASE_IF in this file if needed)
+./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh (IMPORTANT: Change the BASE_IF, START_VLAN_ID, END_VLAN_ID in this file if needed, make sure the vlan ids dont conflict)
 
 # Launch container
 docker run -it -d --name <CONTAINER_NAME>\
