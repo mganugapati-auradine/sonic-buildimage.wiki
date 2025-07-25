@@ -142,7 +142,15 @@ WIP
 ## ➕ Commands to run on DUT for LLDP tests
 
 ```bash
-WIP
+ for i in $(seq 0 8 248); do
+>     port="Ethernet$i"
+>     desc="Description for $port"
+>     redis-cli -n 4 hset "PORT|$port" description "$desc"
+>     echo "Set description for $port"
+> done
+
+
+
 ```
 ---
 
