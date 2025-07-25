@@ -128,9 +128,35 @@ WIP
 
 
 ## ➕ Run github workflow
+1. Change working directory to your cloned sonic-mgmt repo:
+```
+cd sonic-mgmt
+```
+2. Install gh on your laptop
+3. List all workflows that are available in the repo using:
+```
+gh workflow list 
+```
+Please note: If your workflow is listed in above output, you can skip to Step 6.
 
-```bash
-WIP
+4. If you are on a private branch and this is the first time you are running the workflow, it is possible your workflow won't be listed here. If this is the case, temporarily add a `push` trigger for your workflow like below, commit it to `.github/workflows/<workflowfile.yml>`
+```
+on:
+  push:
+    branches:
+      - <branchname>
+```
+5. You can remove the push trigger and commmit the file
+6. In order to trigger the workflow, run below command:
+
+Without inputs:
+```
+gh workflow run <workflow-name> --ref=<branchname>
+```
+
+With inputs:
+```
+gh workflow run <workflow-name> --ref=<branchname> -F input1=value1 -F input2=value2
 ```
 ---
 
