@@ -134,3 +134,43 @@ WIP
 ```
 ---
 
+
+
+
+
+
+## ➕ Commands to run on DUT for LLDP tests
+
+```bash
+WIP
+```
+---
+
+
+
+## ➕ Commands to run on DUT for DHCP_RELAY tests
+
+```bash
+
+# Step 1: Remove L3 config from Ethernet0 if exists
+sudo config interface ip remove Ethernet0 10.0.0.1/31 || true
+sonic-db-cli CONFIG_DB del "INTERFACE|Ethernet0" || true
+
+# Step 2: Create VLAN 105
+sudo config vlan add 105
+
+# Step 3: Assign IP to Vlan105
+sudo config interface ip add Vlan105 10.30.5.1/24
+
+# Step 4: Add Ethernet0 to VLAN 105 as untagged
+sudo config vlan member add -u 105 Ethernet0
+
+# Step 5: Enable DHCP relay feature (if not already enabled)
+sudo config feature state dhcp_relay enabled
+
+# Step 6: Add DHCP helper IP (replace with your server's IP)
+sudo config dhcp_relay ipv4 helper add 105 10.30.0.74
+
+
+```
+---
