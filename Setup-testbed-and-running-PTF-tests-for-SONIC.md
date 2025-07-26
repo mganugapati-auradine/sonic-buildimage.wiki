@@ -186,10 +186,6 @@ gh workflow run <workflow-name> --ref=<branchname> -F input1=value1 -F input2=va
 
 ```bash
 
-# Step 1: Remove L3 config from Ethernet0 if exists
-sudo config interface ip remove Ethernet0 10.0.0.1/31 || true
-sonic-db-cli CONFIG_DB del "INTERFACE|Ethernet0" || true
-
 # Step 2: Create VLAN 105
 sudo config vlan add 105
 
