@@ -203,7 +203,13 @@ sudo config vlan member add -u 105 Ethernet0
 sudo config feature state dhcp_relay enabled
 
 # Step 6: Add DHCP helper IP (replace with your server's IP)
-sudo config dhcp_relay ipv4 helper add 105 <DHCP_SERVER_IP>
+sudo config dhcp_relay ipv4 helper add 105 10.30.5.74
+
+# Step 7: Add route to the DHCP server
+sudo ip route add 10.30.5.74 via 10.30.5.74 dev Vlan105
+
+
+
 
 
 ```
