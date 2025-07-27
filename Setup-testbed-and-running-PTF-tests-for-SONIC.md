@@ -193,7 +193,7 @@ sudo config vlan add 105
 sudo config interface ip add Vlan105 10.30.5.1/24
 
 # Step 4: Add Ethernet0 to VLAN 105 as untagged
-sudo config vlan member add -u 105 Ethernet0
+sudo config vlan member add -u 105 Ethernet224
 
 # Step 5: Enable DHCP relay feature (if not already enabled)
 sudo config feature state dhcp_relay enabled
@@ -202,7 +202,7 @@ sudo config feature state dhcp_relay enabled
 sudo config dhcp_relay ipv4 helper add 105 10.30.5.74
 
 # Step 7: Add route to the DHCP server
-sudo ip route add 10.30.5.74 via 10.30.5.74 dev Vlan105
+sudo ip route add 10.30.5.74 via 10.30.5.1 dev Vlan105
 
 
 
