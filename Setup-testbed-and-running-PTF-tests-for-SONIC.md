@@ -104,7 +104,10 @@ export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 ## ➕ Generate minigraph file and copy to DUT
 
 ```bash
-WIP
+1. Go inside the ansible folder of the sonic-mgmt repo inside the sonic-mgmt container (not outside)
+2.   ansible-playbook -i veos config_sonic_basedon_testbed.yml --vault-password-file="./password.txt" -l "upscalelab1-spine2" -e testbed_name=wistron_testbed_t0_ngty-spine2 -e testbed_file=testbed-spine2.yaml -e vm_file=veos -e local_minigraph=true
+3. The above script generates the minigraph file in the minigraph folder. This needs to be copied manually to /etc/sonic/minigraph.xml file on the DUT.
+
 ```
 
 
