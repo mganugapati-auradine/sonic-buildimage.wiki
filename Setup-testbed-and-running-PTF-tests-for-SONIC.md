@@ -49,7 +49,8 @@ cd /data/<YOUR_DIR>
 git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 
 # Go to tests/scripts and run the following commands to refresh the vlan interfaces(delete/add).
-./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh (IMPORTANT: Change the BASE_IF, START_VLAN_ID, END_VLAN_ID in this file if needed, make sure the vlan ids dont conflict)
+./sonic-mgmt/tests/scripts/remove_add_vlan_interfaces_on_host.sh 
+(IMPORTANT: Change the BASE_IF, START_VLAN_ID, END_VLAN_ID in this file if needed, make sure the vlan ids don't conflict)
 
 # Launch container
 docker run -it -d --name <CONTAINER_NAME>\
@@ -62,8 +63,8 @@ docker exec -it <CONTAINER_NAME> bash
 sudo su
 
 # Generate the SSH key and copy to the authorized_keys file on the same test server.
-1. ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa(This step should be done inside the sonic-mgmt container)
-2. Copy id_rsa.pub to ~/.ssh/authorized_keys "outside" the container 
+ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa(This step should be done inside the sonic-mgmt container)
+Copy id_rsa.pub to ~/.ssh/authorized_keys "outside" the container 
 (This step could sound ridiculous but needed because the test server connects to itself).
 
 # Navigate to sonic-mgmt repo
