@@ -84,7 +84,7 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 2. Run cleanup scripts:
    ```bash
 
-   ./testbed-cli.sh -m veos -k ceos remove-topo <TOPO_NAME> ./password.txt   -e ptf_imagetag=latest -vvvv
+   ./testbed-cli.sh -t <testbed_filename> -m veos -k ceos remove-topo <TOPO_NAME> ./password.txt   -e ptf_imagetag=latest -vvvv
    ```
 
 ---
@@ -94,7 +94,7 @@ cd /var/AzDevOps/sonic-mgmt/ansible
 ```bash
 export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 
-./testbed-cli.sh -m veos -k ceos add-topo <TOPO_NAME> ./password.txt \
+./testbed-cli.sh -t <testbed_filename> -m veos -k ceos add-topo <TOPO_NAME> ./password.txt \
     -e ptf_imagetag=latest -vvvv
 ```
 
@@ -123,7 +123,7 @@ export DOCKER_PTF_IMAGE_NAME=docker-ptf:latest
 ```bash
 1. Go inside the tests folder inside the sonic-mgmt repo.
 
-2. Run test --> bash ./run_tests.sh -d upscalelab1-spine1 -f ../ansible/testbed.yaml -i ../ansible/veos -k debug -l debug -p logs -c "lldp/test_lldp_syncd.py::test_lldp_entry_table_after_syncd_orchagent" -n wistron_testbed_t0_ngty -e "--skip_sanity" -u
+2. Run test --> bash ./run_tests.sh -d upscalelab1-spine1 -f <testbed_filename> -i ../ansible/veos -k debug -l debug -p logs -c "lldp/test_lldp_syncd.py::test_lldp_entry_table_after_syncd_orchagent" -n wistron_testbed_t0_ngty -e "--skip_sanity" -u
 
 ```
 ---
