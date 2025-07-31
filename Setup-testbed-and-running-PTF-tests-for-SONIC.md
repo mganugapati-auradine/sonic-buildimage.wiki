@@ -53,10 +53,13 @@ git clone -b auralinks-202411 git@github.com:Auradine/sonic-mgmt.git
 (IMPORTANT: Change the BASE_IF, START_VLAN_ID, END_VLAN_ID in this file if needed, make sure the vlan ids don't conflict)
 
 # Launch container
-docker run -it -d --name <CONTAINER_NAME>\
-    -v /var/run/docker.sock:/var/run/docker.sock \
-    -v $PWD:/var/AzDevOps \
-    docker-sonic-mgmt bash
+docker run -it -d --name <CONTAINER_NAME> \
+  --network host \
+  --cap-add=NET_ADMIN \
+  --privileged \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v $PWD:/var/AzDevOps \
+  docker-sonic-mgmt bash
 
 # Enter container and switch to root
 docker exec -it <CONTAINER_NAME> bash
