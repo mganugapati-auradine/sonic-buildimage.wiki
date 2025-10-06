@@ -15,7 +15,7 @@ Password:  Aur@l1nk@1!
 > Skip this step if the image is already present at `/data/docker_images`.
 
 ```bash
-git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
+git clone --recurse-submodules https://github.com/sonic-net/sonic-buildimage.git
 cd sonic-buildimage
 make configure PLATFORM=vs      # Takes about 1 hour
 make target/docker-ptf.gz
