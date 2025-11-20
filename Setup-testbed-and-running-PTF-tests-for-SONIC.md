@@ -32,7 +32,7 @@ docker load < docker-ptf.gz
 git clone --recursive https://github.com/sonic-net/sonic-buildimage.git
 cd sonic-buildimage
 make configure PLATFORM=generic
-make target/docker-sonic-mgmt.gz
+make SONIC_BUILD_JOBS=$(nproc) NOBULLSEYE=0 NOBOOKWORM=1 NOBUSTER=1 target/docker-sonic-mgmt.gz
 docker load < docker-sonic-mgmt.gz
 ```
 
